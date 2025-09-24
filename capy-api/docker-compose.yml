@@ -1,0 +1,37 @@
+services:
+  capy-api:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    container_name: capy-api
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=capy-api;Username=;Password=password123
+    depends_on:
+      - postgres
+    networks:
+      - capy-network
+
+  postgres:
+    image: postgres:15
+    container_name: capy-postgres
+    environment:
+      POSTGRES_DB: capy
+      POSTGRES_USER: ducnp
+      POSTGRES_PASSWORD: password123
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - capy-network
+
+volumes:
+  postgres_data:
+
+networks:
+  capy-network:
+    driver: bridge

@@ -1,0 +1,6 @@
+[ReportGenerator]
+	reports = "./TestResults/*/coverage.cobertura.xml"
+	targetdir = "./CoverageReport"
+	reporttypes = "Html"
+	title = "Coverage Report"
+	classfilters = "+capy_api.Controllers.*;+capy_api.Services.*;-*Tests"
