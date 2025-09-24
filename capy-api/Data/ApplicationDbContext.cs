@@ -15,6 +15,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<capy_api.Models.Customer> Customer { get; set; } = default!;
 
-    // Define DbSets for your entities here
-    // public DbSet<YourEntity> YourEntities { get; set; }
+    public DbSet<capy_api.Models.Order> Order { get; set; } = default!;
+
+    public DbSet<capy_api.Models.OrderDetails> OrderDetails { get; set; } = default!;
 }

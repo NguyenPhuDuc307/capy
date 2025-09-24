@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using capy_api.Data;
@@ -107,49 +102,43 @@ namespace capy_api.Controllers
                 return BadRequest("File không được để trống");
             }
 
-            try
+            using var reader = new StreamReader(file.OpenReadStream(), Encoding.UTF8);
+            var products = new List<Product>();
+            var successCount = 0;
+
+            // Skip header line
+            await reader.ReadLineAsync();
+
+            while (!reader.EndOfStream)
             {
-                using var reader = new StreamReader(file.OpenReadStream(), Encoding.UTF8);
-                var products = new List<Product>();
-                var successCount = 0;
+                var line = await reader.ReadLineAsync();
+                if (string.IsNullOrWhiteSpace(line)) continue;
 
-                // Skip header line
-                await reader.ReadLineAsync();
-
-                while (!reader.EndOfStream)
+                var values = line.Split(',');
+                if (values.Length >= 5)
                 {
-                    var line = await reader.ReadLineAsync();
-                    if (string.IsNullOrWhiteSpace(line)) continue;
-
-                    var values = line.Split(',');
-                    if (values.Length >= 5)
+                    var product = new Product
                     {
-                        var product = new Product
-                        {
-                            Name = values[0].Trim().Trim('"'),
-                            Description = values[1].Trim().Trim('"'),
-                            Price = decimal.TryParse(values[2].Trim(), out var price) ? price : 0,
-                            Stock = int.TryParse(values[3].Trim(), out var stock) ? stock : 0,
-                            Category = values[4].Trim().Trim('"')
-                        };
+                        Name = values[0].Trim().Trim('"'),
+                        Description = values[1].Trim().Trim('"'),
+                        Price = decimal.TryParse(values[2].Trim(), out var price) ? price : 0,
+                        Stock = int.TryParse(values[3].Trim(), out var stock) ? stock : 0,
+                        Category = values[4].Trim().Trim('"')
+                    };
 
-                        products.Add(product);
-                        successCount++;
-                    }
+                    products.Add(product);
+                    successCount++;
                 }
-
-                _context.Product.AddRange(products);
-                await _context.SaveChangesAsync();
-
-                return Ok(new { 
-                    message = $"Import thành công {successCount} sản phẩm",
-                    count = successCount 
-                });
             }
-            catch (Exception ex)
+
+            _context.Product.AddRange(products);
+            await _context.SaveChangesAsync();
+
+            return Ok(new
             {
-                return StatusCode(500, $"Lỗi import: {ex.Message}");
-            }
+                message = $"Import thành công {successCount} sản phẩm",
+                count = successCount
+            });
         }
     }
 }

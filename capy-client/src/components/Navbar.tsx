@@ -15,7 +15,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <nav className="navbar navbar-expand-sm navbar-light bg-white border-bottom">
       <div className="container-fluid">
         <Link to="/" className="navbar-brand text-decoration-none">
           React
@@ -32,13 +32,23 @@ export default function Navbar() {
         <div className={`collapse navbar-collapse ${!isCollapsed ? 'show' : ''}`} id="navbarNav">
           <ul className="navbar-nav me-auto">
             <li className="nav-item">
-              <Link to="/" className="nav-link">
-                Home
+              <Link to="/users" className="nav-link">
+                Users
               </Link>
             </li>
             <li className="nav-item">
-              <Link to="/users" className="nav-link">
-                Users
+              <Link to="/products" className="nav-link">
+                Products
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link to="/customers" className="nav-link">
+                Customers
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link to="/orders" className="nav-link">
+                Orders
               </Link>
             </li>
           </ul>

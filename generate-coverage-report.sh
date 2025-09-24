@@ -1,5 +1,8 @@
 #!/bin/bash
 
+rm -rf ./TestResults
+rm -rf ./CoverageReport
+
 dotnet test --collect:"XPlat Code Coverage" --results-directory ./TestResults
 
 reportgenerator
