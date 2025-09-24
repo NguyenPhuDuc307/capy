@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { customersApi, type Customer } from '../api/customersApi';
+import { useNavigate } from 'react-router-dom';
+import { useAuthStore } from '../store/authStore';
 
 const Customers: React.FC = () => {
     const [customers, setCustomers] = useState<Customer[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string>('');
+    const navigate = useNavigate();
+    const { token } = useAuthStore();
     const [searchQuery, setSearchQuery] = useState('');
     const [showForm, setShowForm] = useState(false);
     const [editingCustomer, setEditingCustomer] = useState<Customer | null>(null);
@@ -16,8 +20,13 @@ const Customers: React.FC = () => {
     });
 
     useEffect(() => {
+        if (!token) {
+            navigate('/login');
+            return;
+        }
+
         loadCustomers();
-    }, []);
+    }, [navigate, token]);
 
     const loadCustomers = async (q?: string) => {
         setLoading(true);
@@ -70,7 +79,7 @@ const Customers: React.FC = () => {
 
     const handleDelete = async (id: number) => {
         if (!confirm('Bạn có chắc muốn xóa khách hàng này?')) return;
-        
+
         setLoading(true);
         try {
             await customersApi.deleteCustomer(id);
@@ -82,10 +91,14 @@ const Customers: React.FC = () => {
         }
     };
 
+    if (!token) {
+        return null;
+    }
+
     return (
         <div className="container-fluid p-4">
             <h1 className="mb-4">Quản lý Khách hàng</h1>
-            
+
             {error && (
                 <div className="alert alert-danger">
                     {error}
@@ -105,8 +118,8 @@ const Customers: React.FC = () => {
                         Tìm kiếm
                     </button>
                 </form>
-                
-                <button 
+
+                <button
                     onClick={() => {
                         setShowForm(true);
                         setEditingCustomer(null);
@@ -168,16 +181,16 @@ const Customers: React.FC = () => {
                             </div>
 
                             <div className="d-flex gap-2">
-                                <button 
-                                    type="submit" 
+                                <button
+                                    type="submit"
                                     disabled={loading}
                                     className="btn btn-success"
                                 >
                                     {loading ? 'Đang xử lý...' : (editingCustomer ? 'Cập nhật' : 'Thêm')}
                                 </button>
-                                
-                                <button 
-                                    type="button" 
+
+                                <button
+                                    type="button"
                                     onClick={() => {
                                         setShowForm(false);
                                         setEditingCustomer(null);

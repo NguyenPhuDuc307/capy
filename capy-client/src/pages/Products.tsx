@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { productsApi, type Product } from '../api/productsApi';
+import { useNavigate } from 'react-router-dom';
+import { useAuthStore } from '../store/authStore';
 
 const Products: React.FC = () => {
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
     const [error, setError] = useState<string>('');
     const [searchQuery, setSearchQuery] = useState('');
     const [showForm, setShowForm] = useState(false);
+    const { token } = useAuthStore();
     const [editingProduct, setEditingProduct] = useState<Product | null>(null);
     const [formData, setFormData] = useState({
         name: '',
@@ -17,8 +21,13 @@ const Products: React.FC = () => {
     });
 
     useEffect(() => {
+        if (!token) {
+            navigate('/login');
+            return;
+        }
+
         loadProducts();
-    }, []);
+    }, [navigate, token]);
 
     const loadProducts = async (q?: string) => {
         setLoading(true);
@@ -99,6 +108,10 @@ const Products: React.FC = () => {
             setLoading(false);
         }
     };
+
+    if (!token) {
+        return null; // Will redirect in useEffect
+    }
 
     return (
         <div className="container-fluid p-4">

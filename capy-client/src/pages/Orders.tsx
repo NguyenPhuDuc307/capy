@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { ordersApi, type Order, type OrderCreateRequest, type OrderUpdateRequest } from '../api/ordersApi';
 import { customersApi, type Customer } from '../api/customersApi';
 import { productsApi, type Product } from '../api/productsApi';
+import { useNavigate } from 'react-router-dom';
+import { useAuthStore } from '../store/authStore';
 
 const Orders: React.FC = () => {
     const [orders, setOrders] = useState<Order[]>([]);
@@ -9,6 +11,8 @@ const Orders: React.FC = () => {
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string>('');
+    const navigate = useNavigate();
+    const { token } = useAuthStore();
     const [searchQuery, setSearchQuery] = useState('');
     const [showForm, setShowForm] = useState(false);
     const [editingOrder, setEditingOrder] = useState<Order | null>(null);
@@ -21,6 +25,10 @@ const Orders: React.FC = () => {
     });
 
     useEffect(() => {
+        if (!token) {
+            navigate('/login');
+            return;
+        }
         const initData = async () => {
             try {
                 const [ordersRes, customersRes, productsRes] = await Promise.all([
@@ -36,7 +44,7 @@ const Orders: React.FC = () => {
             }
         };
         initData();
-    }, []);
+    }, [navigate, token]);
 
     const loadOrders = async (q?: string) => {
         setLoading(true);
@@ -151,6 +159,10 @@ const Orders: React.FC = () => {
                 : [...prev.productIds, productId]
         }));
     };
+
+    if(token!){
+        return null;
+    }
 
     return (
         <div className="container-fluid p-4">
