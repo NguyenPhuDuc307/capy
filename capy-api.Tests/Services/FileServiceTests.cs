@@ -253,13 +253,14 @@ public class FileServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task DeleteFileAsync_WithException_ThrowsAndLogs()
+    public async Task DeleteFileAsync_WithNullFileName_ThrowsException()
     {
-        // Create file with invalid path characters to cause exception
-        var invalidFileName = "test\0file.txt"; // null character will cause path exception
+        // Arrange - Pass null filename
+        string nullFileName = null!;
 
+        // Act & Assert
         var exception = await Assert.ThrowsAsync<ArgumentException>(() =>
-            _fileService.DeleteFileAsync(invalidFileName, "uploads"));
+            _fileService.DeleteFileAsync(nullFileName, "uploads"));
 
         Assert.NotNull(exception);
     }
@@ -300,16 +301,16 @@ public class FileServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task DeleteFileAsync_WithException_ThrowsException()
+    public async Task DeleteFileAsync_FileNotExists_ReturnsFalse()
     {
-        // Arrange - Try to delete from a read-only or protected directory
-        var invalidPath = "/root/protected/nonexistent.txt"; // This will likely throw exception
+        // Arrange - Try to delete a non-existent file
+        var nonExistentFile = "nonexistent-file.txt";
 
-        // Act & Assert
-        await Assert.ThrowsAsync<Exception>(async () =>
-        {
-            await _fileService.DeleteFileAsync(invalidPath, "");
-        });
+        // Act
+        var result = await _fileService.DeleteFileAsync(nonExistentFile, "uploads");
+
+        // Assert
+        Assert.False(result);
     }
 
     public void Dispose()

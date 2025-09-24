@@ -46,6 +46,7 @@ builder.Services.AddAuthentication(options =>
 });
 
 builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<IFileService, FileService>();
 
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
@@ -111,6 +112,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors("AllowAll");
+
+// Serve static files
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();

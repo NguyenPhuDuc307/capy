@@ -31,11 +31,11 @@ export default function Navbar() {
         
         <div className={`collapse navbar-collapse ${!isCollapsed ? 'show' : ''}`} id="navbarNav">
           <ul className="navbar-nav me-auto">
-            <li className="nav-item">
+            {/* <li className="nav-item">
               <Link to="/users" className="nav-link">
                 Users
               </Link>
-            </li>
+            </li> */}
             <li className="nav-item">
               <Link to="/products" className="nav-link">
                 Products

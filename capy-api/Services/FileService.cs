@@ -68,6 +68,9 @@ public class FileService : IFileService
     {
         try
         {
+            if (string.IsNullOrEmpty(fileName))
+                throw new ArgumentException("File name cannot be null or empty", nameof(fileName));
+
             var filePath = Path.Combine(_environment.ContentRootPath, "wwwroot", folderPath, fileName);
             
             if (!File.Exists(filePath))

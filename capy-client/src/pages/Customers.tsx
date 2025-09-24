@@ -195,15 +195,15 @@ const Customers: React.FC = () => {
             {loading && <div className="text-center">Đang tải...</div>}
 
             <div className="table-responsive">
-                <table className="table table-striped table-bordered">
-                    <thead className="table-dark">
+                <table className="table">
+                    <thead>
                         <tr>
                             <th>ID</th>
                             <th>Tên</th>
                             <th>Email</th>
                             <th>Số điện thoại</th>
                             <th>Địa chỉ</th>
-                            <th>Thao tác</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>

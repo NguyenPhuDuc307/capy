@@ -233,8 +233,8 @@ const Products: React.FC = () => {
             {loading && <div className="text-center">Đang tải...</div>}
 
             <div className="table-responsive">
-                <table className="table table-striped table-bordered">
-                    <thead className="table-dark">
+                <table className="table">
+                    <thead>
                         <tr>
                             <th>ID</th>
                             <th>Tên</th>
@@ -242,7 +242,7 @@ const Products: React.FC = () => {
                             <th>Giá</th>
                             <th>Tồn kho</th>
                             <th>Danh mục</th>
-                            <th>Thao tác</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>

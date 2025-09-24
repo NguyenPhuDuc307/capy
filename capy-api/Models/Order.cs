@@ -8,4 +8,5 @@ public class Order
     public Customer? Customer { get; set; }
     public string? InvoiceFileUrl { get; set; }
     public string? Status { get; set; }
+    public ICollection<OrderDetails> OrderDetails { get; set; } = new List<OrderDetails>();
 }
