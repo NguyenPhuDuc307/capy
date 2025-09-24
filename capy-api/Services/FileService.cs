@@ -49,7 +49,7 @@ public class FileService : IFileService
         try
         {
             var filePath = Path.Combine(_environment.ContentRootPath, "wwwroot", folderPath, fileName);
-            
+
             if (!File.Exists(filePath))
                 throw new FileNotFoundException($"File not found: {fileName}");
 
@@ -72,7 +72,7 @@ public class FileService : IFileService
                 throw new ArgumentException("File name cannot be null or empty", nameof(fileName));
 
             var filePath = Path.Combine(_environment.ContentRootPath, "wwwroot", folderPath, fileName);
-            
+
             if (!File.Exists(filePath))
                 return false;
 
@@ -92,11 +92,11 @@ public class FileService : IFileService
         try
         {
             var uploadPath = Path.Combine(_environment.ContentRootPath, "wwwroot", folderPath);
-            
+
             if (!Directory.Exists(uploadPath))
                 return new List<string>();
 
-            var files = await Task.Run(() => 
+            var files = await Task.Run(() =>
                 Directory.GetFiles(uploadPath)
                          .Select(Path.GetFileName)
                          .Where(f => f != null)
@@ -140,7 +140,7 @@ public class FileService : IFileService
     public string GetContentType(string fileName)
     {
         var extension = GetFileExtension(fileName);
-        
+
         return extension switch
         {
             ".pdf" => "application/pdf",

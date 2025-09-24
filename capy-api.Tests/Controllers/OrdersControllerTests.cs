@@ -413,10 +413,10 @@ public class OrdersControllerTests : IDisposable
 
         // Assert
         Assert.IsType<NoContentResult>(result);
-        
+
         var deletedOrder = await _context.Order.FindAsync(8);
         Assert.Null(deletedOrder);
-        
+
         _mockFileService.Verify(x => x.DeleteFileAsync("invoice-to-delete.pdf", "invoices"), Times.Once);
     }
 
