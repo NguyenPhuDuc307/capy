@@ -7,9 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using capy_api.Data;
 using capy_api.Models;
-using capy_api.Services;
 using System.Text;
-using System.Globalization;
 
 namespace capy_api.Controllers
 {
@@ -100,9 +98,58 @@ namespace capy_api.Controllers
             return NoContent();
         }
 
-        private bool ProductExists(int id)
+        // POST: api/Products/import
+        [HttpPost("import")]
+        public async Task<ActionResult<object>> ImportProducts(IFormFile file)
         {
-            return _context.Product.Any(e => e.Id == id);
+            if (file == null || file.Length == 0)
+            {
+                return BadRequest("File không được để trống");
+            }
+
+            try
+            {
+                using var reader = new StreamReader(file.OpenReadStream(), Encoding.UTF8);
+                var products = new List<Product>();
+                var successCount = 0;
+
+                // Skip header line
+                await reader.ReadLineAsync();
+
+                while (!reader.EndOfStream)
+                {
+                    var line = await reader.ReadLineAsync();
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+
+                    var values = line.Split(',');
+                    if (values.Length >= 5)
+                    {
+                        var product = new Product
+                        {
+                            Name = values[0].Trim().Trim('"'),
+                            Description = values[1].Trim().Trim('"'),
+                            Price = decimal.TryParse(values[2].Trim(), out var price) ? price : 0,
+                            Stock = int.TryParse(values[3].Trim(), out var stock) ? stock : 0,
+                            Category = values[4].Trim().Trim('"')
+                        };
+
+                        products.Add(product);
+                        successCount++;
+                    }
+                }
+
+                _context.Product.AddRange(products);
+                await _context.SaveChangesAsync();
+
+                return Ok(new { 
+                    message = $"Import thành công {successCount} sản phẩm",
+                    count = successCount 
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Lỗi import: {ex.Message}");
+            }
         }
     }
 }
