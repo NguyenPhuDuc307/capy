@@ -3,11 +3,13 @@ using Microsoft.EntityFrameworkCore;
 using capy_api.Data;
 using capy_api.Models;
 using System.Text;
+using Microsoft.AspNetCore.Authorization;
 
 namespace capy_api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class ProductsController : ControllerBase
     {
         private readonly ApplicationDbContext _context;

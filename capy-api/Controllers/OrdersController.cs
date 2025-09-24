@@ -2,6 +2,7 @@ using capy_api.Data;
 using capy_api.Dtos;
 using capy_api.Models;
 using capy_api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,6 +10,7 @@ namespace capy_api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class OrdersController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
